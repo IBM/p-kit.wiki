@@ -12,8 +12,9 @@ Conclusion: if engineers can create probabilistic computers with millions of p-b
 
 Proposes a hardware based probabilistic computer based on optical parametric oscillator (OPO).
 
-https://www.nature.com/articles/s41598-017-11011-8
+3. https://www.nature.com/articles/s41598-017-11011-8
 
-https://www.purdue.edu/p-bit/blog.html#post_2
+4. [I've heard of Quantum Computing, now what's
+Probabilistic Computing?](https://www.purdue.edu/p-bit/blog.html)
 
-https://spectrum.ieee.org/waiting-for-quantum-computing-try-probabilistic-computing
+5. https://spectrum.ieee.org/waiting-for-quantum-computing-try-probabilistic-computing
