@@ -14,7 +14,7 @@ Proposes a hardware based probabilistic computer based on optical parametric osc
 
 3. [Hardware emulation of stochastic p-bits for invertible logic](https://www.nature.com/articles/s41598-017-11011-8)
 
-fsssdfsd
+It provides a hardware implementation using Adrduinos. It implements a 4 bit adder and a 4 bit multiplier (that can also be used factorizer). 
 
 4. [I've heard of Quantum Computing, now what's
 Probabilistic Computing?](https://www.purdue.edu/p-bit/blog.html)
