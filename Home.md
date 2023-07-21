@@ -1,6 +1,12 @@
 Links:
 
-https://www.allaboutcircuits.com/news/not-classical-or-quantumprobabilistic-computing-hopes-to-carve-its-own-niche/
+1. [Not Classical, Not Quantum: Probabilistic Computing Carves Its Own Niche](https://www.allaboutcircuits.com/news/not-classical-or-quantumprobabilistic-computing-hopes-to-carve-its-own-niche)
+
+Good introduction to p-bits. Talks about 3 hardware implementations:
+- using [magneto-resistive random access memory](https://www.allaboutcircuits.com/news/how-stt-mrams-simplify-embedded-systems/)(MRAM)
+- using [magnetic tunnel junctions](https://www.tms.org/pubs/journals/JOM/0006/Slaughter/Slaughter-0006.html?ref=driverlayer.com)
+- FPGA 
+Conclusion: if engineers can create probabilistic computers with millions of p-bits, they can achieve competitive performance in tackling complex optimization and probabilistic-based, decision-making problems.
 
 https://spectrum.ieee.org/probabilistic-computing
 
