@@ -6,6 +6,7 @@ Good introduction to p-bits. Talks about 3 hardware implementations:
 - using [magneto-resistive random access memory](https://www.allaboutcircuits.com/news/how-stt-mrams-simplify-embedded-systems/) (MRAM)
 - using [magnetic tunnel junctions](https://www.tms.org/pubs/journals/JOM/0006/Slaughter/Slaughter-0006.html)
 - FPGA 
+
 Conclusion: if engineers can create probabilistic computers with millions of p-bits, they can achieve competitive performance in tackling complex optimization and probabilistic-based, decision-making problems.
 
 2. [The p-bit harnesses photonic randomness to explore a new computing frontier](https://spectrum.ieee.org/probabilistic-computing)
