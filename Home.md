@@ -14,7 +14,7 @@ Proposes a hardware based probabilistic computer based on optical parametric osc
 
 3. [Hardware emulation of stochastic p-bits for invertible logic](https://www.nature.com/articles/s41598-017-11011-8)
 
-The article describes a hardware implementation using Adrduinos. It implements a 4 bit adder and a 4 bit multiplier (that can also be used factorizer). 
+The article describes a hardware implementation using Arduinos. It implements a 4 bit adder and a 4 bit multiplier. In inverted mode the inverter can be used as factorizer. Factoring is used in some popular cryptographic algorithms. Arduino Pro mini is used for each p-bit. Weight logic is implemented as an Arduino Mega and a DAC. First a 3 p-bit Boltzmann Machine is used to implement an AND gate. The AND gate is then used for the implementation of the 4 bit multiplier/factorizer. The adder is implemented using 48 p-bits and the multiplier with 46 bits.
 
 4. [I've heard of Quantum Computing, now what's
 Probabilistic Computing?](https://www.purdue.edu/p-bit/blog.html)
