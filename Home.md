@@ -8,11 +8,11 @@ Good introduction to p-bits. Talks about 3 hardware implementations:
 - FPGA 
 Conclusion: if engineers can create probabilistic computers with millions of p-bits, they can achieve competitive performance in tackling complex optimization and probabilistic-based, decision-making problems.
 
-2. https://spectrum.ieee.org/probabilistic-computing
+2. [The p-bit harnesses photonic randomness to explore a new computing frontier](https://spectrum.ieee.org/probabilistic-computing)
 
 Proposes a hardware based probabilistic computer based on optical parametric oscillator (OPO).
 
-https://www.nature.com/articles/s41598-017-11011-8#Equ1
+https://www.nature.com/articles/s41598-017-11011-8
 
 https://www.purdue.edu/p-bit/blog.html#post_2
 
