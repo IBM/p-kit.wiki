@@ -23,3 +23,5 @@ Probabilistic Computing?](https://www.purdue.edu/p-bit/blog.html)
 sfsdfsdf
 
 5. [WAITING FOR QUANTUM COMPUTING? TRY PROBABILISTIC COMPUTING](https://spectrum.ieee.org/waiting-for-quantum-computing-try-probabilistic-computing)
+
+6. [p-Bits for Probabilistic Spin Logic](https://arxiv.org/abs/1809.04028)
