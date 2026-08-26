@@ -74,4 +74,4 @@ The central research question is:
 
 `Can sparse stochastic p-bit networks become a useful alternative for implementing language models, especially when the model and specialized inference hardware are designed together?`
 
-The current project provides an encouraging small-scale demonstration that this direction is worth exploring.
+The current project provides [several demos](https://github.com/IBM/p-kit/tree/main/examples/llm) that show that this direction is worth exploring.
