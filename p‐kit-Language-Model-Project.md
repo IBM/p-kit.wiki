@@ -2,7 +2,7 @@ Working demos and more details are available at https://github.com/IBM/p-kit/tre
 
 ## Goal
 
-The goal of this project is to study whether a **language model, and later potentially a larger LLM-like system, can be implemented over p-kit** as an alternative to a conventional Transformer architecture.
+The goal of this project is to study whether a language model, and later potentially a larger LLM-like system, can be implemented over p-kit as an alternative to a conventional Transformer architecture.
 
 The current implementation is a proof of concept based on a **sparse stochastic p-bit recurrent reservoir**. It has been evaluated first on synthetic character-language tasks and then on the full [Tiny Shakespeare dataset](https://huggingface.co/datasets/karpathy/tiny_shakespeare).
 
