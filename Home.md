@@ -20,8 +20,7 @@ The article describes a hardware implementation using Arduinos. It implements a 
 4. [I've heard of Quantum Computing, now what's
 Probabilistic Computing?](https://www.purdue.edu/p-bit/blog.html)
 
-sfsdfsdf
 
-5. [WAITING FOR QUANTUM COMPUTING? TRY PROBABILISTIC COMPUTING](https://spectrum.ieee.org/waiting-for-quantum-computing-try-probabilistic-computing)
+5. [Waiting for Quantum Computing? Try Probabilistic Computing](https://spectrum.ieee.org/waiting-for-quantum-computing-try-probabilistic-computing)
 
 6. [p-Bits for Probabilistic Spin Logic](https://arxiv.org/abs/1809.04028)
