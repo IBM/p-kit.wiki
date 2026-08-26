@@ -1,6 +1,4 @@
-# p-kit Language Model Project
-
-Demos and more details are available at https://github.com/IBM/p-kit/tree/main/examples/llm
+Working demos and more details are available at https://github.com/IBM/p-kit/tree/main/examples/llm
 
 ## Goal
 
