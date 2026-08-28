@@ -118,4 +118,4 @@ Later:
 
 ### Next ideas
 
-* We can combine these 8 physical p-bits with 56 p-bits emulated on the MCU and study how the circuit’s performance changes compared with a fully emulated implementation
+* we can combine these 8 physical p-bits with 56 p-bits emulated on the MCU and study how the circuit’s performance changes compared to a fully emulated implementation
