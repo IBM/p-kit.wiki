@@ -2,57 +2,52 @@
 
 <img width="3648" height="500" alt="image" src="https://github.com/user-attachments/assets/188cfd86-e327-4d84-8910-f0eae4e70632" />
 
-`hypercube_plot(output, n_pbits=None, labels=None)` (`p_kit.visualization`) plots a p-circuit's `{-1,+1}^n_pbits` state space from a sampled `+/-1` trajectory (e.g. `all_m` from `Solver.solve()`, or a sequence of `return_final=True` states).
+`hypercube_plot(output, n_pbits=None, labels=None)` (`p_kit.visualization`) plots a p-circuit's `{-1,+1}^n_pbits` state space from a sampled `+/-1` trajectory. Typical inputs are `all_m` from `Solver.solve()`, or a sequence of `return_final=True` states.
 
-Above `MAX_EXACT_DIMS` (12) p-bits, `2^n_pbits` vertices can no longer be enumerated — a 128-p-bit reservoir has `2^128 ≈ 3.4e38` states, more than atoms in the observable universe. Below that threshold you get the exact vertex/edge graph instead; this page covers the large-*n* fallback, which is a 2-or-3-panel statistical view.
+One p-bit can be measured in state -1 or +1. A 3-p-bit system can be measured in any of `2^3 = 8` joint states. Its state space is a literal cube. Each vertex is one possible outcome of measuring all 3 p-bits at once.
 
-## Why not just plot points in 3D?
+Above 3 p-bits, an n-p-bit system's state space is still a cube. It's just an n-dimensional one, a *hypercube*. Its `2^n` vertices connect the same way the 3-cube's do. Two vertices share an edge exactly when they differ in a single p-bit (Hamming distance 1).
 
-A naive approach — PCA-project the trajectory to 3D, color by time — tends to look like a structureless tangle even when the underlying trajectory has strong, real structure. Two reasons:
+You can build the n-cube from two copies of the (n-1)-cube, one for each value of the extra p-bit, with corresponding vertices joined by an edge. That's the recursive construction `hypercube_plot` uses to draw cubes above n=3 in 3D. Each cube is a nested, shrunk copy, joined vertex-to-vertex to the next.
 
-- **A "6% of variance" number is meaningless without a baseline.** In a 128-dimensional space, pure noise still puts a few percent of variance in the top 3 components just from finite-sample effects. Whether 6% is "basically nothing" or "an enormous excess" depends entirely on what noise looks like at that sample size — you can't tell from the raw number.
-- **The most informative label usually isn't time.** A raw scatter colored by step index shows *when* each state occurred, not *why* it looks the way it does. If some other variable actually organizes the space (e.g. "which token drove this state"), coloring by time will hide it completely.
+Above 12 p-bits, `2^n_pbits` vertices can no longer be enumerated at all. This page covers that large-n fallback, a 2-or-3-panel statistical view used instead of the exact vertex/edge graph.
 
-The three panels below are designed to answer "is there structure, and what organizes it" directly, instead of asking you to eyeball a point cloud.
+## Panel 1: correlation vs. time lag
 
-## Panel 1 — Relaxation: correlation vs. time lag
-
-**What it plots:** `C(dt) = ⟨m(t)·m(t+dt)⟩ / n_pbits` — the average overlap between a state and itself `dt` samples later, against a dashed baseline computed by shuffling the trajectory (i.e. what "fully decorrelated" looks like for this data).
+**What it plots:** `C(dt) = ⟨m(t)·m(t+dt)⟩ / n_pbits`, the average overlap between a state and itself `dt` samples later. It's compared against a dashed baseline computed by shuffling the trajectory. That baseline shows what "fully decorrelated" looks like for this data.
 
 **How to read it:**
-- `C(0) = 1` by definition (a state always matches itself).
-- How fast the curve drops to the baseline is the system's **relaxation/mixing time** — how many steps of "memory" it has.
-- A curve that stays elevated well above baseline for a long lag range means the dynamics have real short/medium-term memory. A curve that collapses to baseline in 1–2 steps means the state is nearly refreshed every step — any longer-range modeling has to come from an explicit memory mechanism (e.g. concatenating several past states), not from the raw dynamics itself.
-- This is the discrete analogue of a diffusion/mean-squared-displacement curve: mean Hamming distance at lag `dt` is `n_pbits * (1 - C(dt)) / 2`.
+- `C(0) = 1` by definition. A state always matches itself.
+- How fast the curve drops to the baseline is the system's relaxation time, also called its mixing time. It tells you how many steps of memory the system has.
+- A curve that stays elevated well above baseline for a long lag range means the dynamics have real short-term or medium-term memory. A curve that collapses to baseline in 1–2 steps means the state is nearly refreshed every step. In that case, longer-range modeling must come from an explicit memory mechanism, such as concatenating several past states, rather than from the raw dynamics themselves.
 
-## Panel 2 — PCA spectrum vs. noise null
+**Why Hamming distance shows up here:** each `m_i, m_i' ∈ {-1,+1}`, so the product `m_i · m_i'` is `+1` when they agree and `-1` when they differ. Summing over all p-bits gives `m·m' = (# agreeing) − (# differing) = n − 2·d_H`. So the Hamming distance between two states is
 
-**What it plots:** blue bars are the real trajectory's explained-variance ratio per principal component; orange bars are the same computation on a null model — each p-bit's own time series independently *shuffled* (preserves each p-bit's bias/marginal, destroys all correlation). The title reports the top-3 excess in **standard deviations** above the null.
+```
+d_H(m, m') = (n − m·m') / 2
+```
 
-**How to read it:**
-- Compare bar *heights* to judge how much variance is concentrated in a few directions vs. spread out.
-- Compare the **excess in std devs**, not the raw percentages, to judge whether structure exists at all. The null's error bars are usually tiny, so even a modest-looking height difference can be tens of standard deviations — an unambiguous signal — while raw percentages alone can't tell you that.
-- Many elevated components (not just the top 2–3) means the structure is real but diffuse — spread across many directions rather than collapsed onto a low-dimensional manifold. That's normal for a large, fixed, sparse random reservoir: nothing trains it to organize its own state space, only the readout on top of it is trained.
+Dividing by `n` turns the dot product into the overlap `C`. That gives `d_H(dt) = n_pbits · (1 − C(dt)) / 2`. So `C(dt)` is a rescaled measure of how many hypercube edges separate a state from its own future self. Panel 1 tracks the walk's distance from where it started, on the same hypercube from the intro, as time passes.
 
-## Panel 3 — Labeled projection (optional, needs `labels=`)
+## Panel 2: PCA spectrum vs. noise null
 
-**What it plots:** the trajectory projected onto its top-3 PCA directions, colored by a label you supply — one label per sample (e.g. the token/character id driving that step). Only drawn when `labels` is passed. The title reports a **separability ratio**: between-group variance divided by within-group variance (higher = groups form tighter, more separated clusters; compare against the ratio for randomly shuffled labels to judge significance — near 0 either way means no separation).
+**What it plots:** blue bars show the real trajectory's explained-variance ratio per principal component. Orange bars show the same computation on a null model, where each p-bit's own time series is independently shuffled. That preserves each p-bit's bias and marginal, but destroys all correlation. The title reports the top-3 excess in standard deviations above the null.
 
 **How to read it:**
-- Visible, separated clusters + a separability ratio well above the shuffled-label baseline means that label is a real organizing variable for this space.
-- If you don't have a natural per-step label, try the variable that's *causally* closest to what drives each state (e.g. "what input was applied this step"), not just any auxiliary label — a coarse or indirect grouping (e.g. a category derived from the *next* output rather than the *current* input) can dilute a real signal into noise.
+- Compare bar heights to judge how much variance concentrates in a few directions versus spreading out.
+- Compare the excess in standard deviations, not the raw percentages, to judge whether structure exists at all. The null's error bars are usually tiny. So even a modest-looking height difference can be tens of standard deviations, an unambiguous signal that raw percentages alone would hide.
+- When many components are elevated, not just the top two or three, the structure is real but diffuse. It's spread across many directions rather than collapsed onto a low-dimensional manifold. That's normal for a large, fixed, sparse random reservoir. Nothing trains it to organize its own state space; only the readout on top of it is trained.
 
-## Worked example
+## Panel 3: labeled projection (optional, needs `labels=`)
 
-Running this on a 128-p-bit sparse reservoir language model reading real text gives:
+**What it plots:** the trajectory projected onto its top-3 PCA directions, colored by a label you supply. One label per sample, for example the token or character id driving that step. This panel only appears when you pass `labels`.
 
-| panel | finding |
-|---|---|
-| relaxation | `C(1) ≈ 0.24`, decays to baseline by `dt ≈ 5`, flat after — very short memory (~1–2 characters) |
-| PCA vs. noise | top-3 excess ~50 std devs above noise — real structure, spread across many components |
-| labeled (by driving character id) | separability ratio ~0.5–0.6 vs. ~0.02 for shuffled labels — strong clustering by *current input character* |
+The title reports a separability ratio: between-group variance divided by within-group variance. A higher ratio means the groups form tighter, more separated clusters. Compare it against the ratio for randomly shuffled labels to judge significance. A ratio near that shuffled baseline, high or low, means no real separation.
 
-Put together: the reservoir briefly and strongly encodes "which character just arrived," relaxes back to near-baseline within a handful of steps, and any longer-range modeling downstream has to come from explicitly stacking several such snapshots — not from the reservoir dynamics holding a trace on its own.
+**How to read it:**
+- A real organizing variable means knowing a state's label lets you predict roughly where it sits in this 3D projection, and vice versa. States sharing a label cluster together, closer to each other than to states with other labels. That means the label's information is directly recoverable from just 3 coordinates of the raw state. It's a stronger, more visible claim than panel 2's "some structure exists somewhere in 128 dimensions."
+- If the separability ratio sits near the shuffled baseline even though panel 2 shows real structure, that doesn't mean there's no structure. It means this particular label isn't what organizes the top-3 PCA directions. The signal may live along different axes, or be tangled up with several labels at once. Try projecting onto a more targeted basis, such as a trained readout's own weight directions, or try a different candidate label, before concluding there's nothing to find.
+- If you don't have a natural per-step label, use the variable that's causally closest to what drives each state, such as which input was applied that step, rather than an unrelated auxiliary label. A coarse or indirect grouping, like a category derived from the next output instead of the current input, can dilute a real signal into noise.
 
 ## Quick reference
 
