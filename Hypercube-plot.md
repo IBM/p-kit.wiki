@@ -1,6 +1,6 @@
 # Interpreting `hypercube_plot`'s large-n diagnostic
 
-<img width="3648" height="1338" alt="image" src="https://github.com/user-attachments/assets/188cfd86-e327-4d84-8910-f0eae4e70632" />
+<img width="3648" height="500" alt="image" src="https://github.com/user-attachments/assets/188cfd86-e327-4d84-8910-f0eae4e70632" />
 
 `hypercube_plot(output, n_pbits=None, labels=None)` (`p_kit.visualization`) plots a p-circuit's `{-1,+1}^n_pbits` state space from a sampled `+/-1` trajectory (e.g. `all_m` from `Solver.solve()`, or a sequence of `return_final=True` states).
 
