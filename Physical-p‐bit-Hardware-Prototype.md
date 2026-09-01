@@ -24,9 +24,9 @@ $$
 
 The resulting probability curve is stored as a calibration table. During operation, a requested p-bit probability or p-kit bias is converted back into the voltage required by that particular physical p-bit.
 
-Calibration also measures:
+Calibration could also measure:
 
-* zero-bias probability, ideally near 50%;
+* actual zero-bias probability
 * temporal autocorrelation;
 * cross-correlation between different p-bits;
 * drift with time and temperature.
