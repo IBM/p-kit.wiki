@@ -1,7 +1,7 @@
 ## Main
 
-* [Visualizing pkit circuits](https://github.com/IBM/p-kit/wiki/Hypercube-plot)
-* Language models on p-kit(https://github.com/IBM/p-kit/wiki/p%E2%80%90kit-Language-Model-Project)
+* [Visualizing p-kit circuits](https://github.com/IBM/p-kit/wiki/Hypercube-plot)
+* [Language models on p-kit](https://github.com/IBM/p-kit/wiki/p%E2%80%90kit-Language-Model-Project)
 * [Probana](https://github.com/toncho11/probana) - a p-kit compatible probabilistic computer
 
 ## Resources:
