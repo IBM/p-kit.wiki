@@ -1,4 +1,10 @@
-Links:
+## Main
+
+* [Visualizing pkit circuits](https://github.com/IBM/p-kit/wiki/Hypercube-plot)
+* Language models on p-kit(https://github.com/IBM/p-kit/wiki/p%E2%80%90kit-Language-Model-Project)
+* [Probana](https://github.com/toncho11/probana) - a p-kit compatible probabilistic computer
+
+## Resources:
 
 1. [Not Classical, Not Quantum: Probabilistic Computing Carves Its Own Niche](https://www.allaboutcircuits.com/news/not-classical-or-quantumprobabilistic-computing-hopes-to-carve-its-own-niche)
 
