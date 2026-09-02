@@ -1,5 +1,6 @@
 Working demos and more details are available at https://github.com/IBM/p-kit/tree/main/examples/llm
-We are also targetting running these demos on the [Probana probilistic computer](https://github.com/toncho11/probana).
+
+We are also targeting running these demos on the [Probana probilistic computer](https://github.com/toncho11/probana).
 
 ## Goal
 
